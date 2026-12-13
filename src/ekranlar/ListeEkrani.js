@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import OyunSatiri from '../bilesenler/OyunSatiri';
 import { API_ADRESI } from '../api';
 import { renkler } from '../tema';
@@ -8,6 +8,7 @@ export default function ListeEkrani({ navigation }) {
   const [oyunlar, setOyunlar] = useState([]);
   const [yukleniyor, setYukleniyor] = useState(true);
   const [hata, setHata] = useState(null);
+  const [arama, setArama] = useState('');
 
   // Ekran ilk açıldığında veriyi bir kez çek
   useEffect(() => {
@@ -31,6 +32,10 @@ export default function ListeEkrani({ navigation }) {
     }
   }
 
+  // Arama büyük/küçük harfe duyarsız: iki taraf da küçük harfe çevrilir
+  const aranan = arama.trim().toLowerCase();
+  const gosterilenler = oyunlar.filter((oyun) => oyun.title.toLowerCase().includes(aranan));
+
   if (yukleniyor) {
     return (
       <View style={[styles.orta, { backgroundColor: renkler.arkaPlan }]}>
@@ -53,12 +58,24 @@ export default function ListeEkrani({ navigation }) {
 
   return (
     <View style={[styles.kap, { backgroundColor: renkler.arkaPlan }]}>
+      <TextInput
+        style={[styles.arama, { backgroundColor: renkler.kart, color: renkler.metin, borderColor: renkler.cizgi }]}
+        placeholder="Oyun ara…"
+        placeholderTextColor={renkler.soluk}
+        value={arama}
+        onChangeText={setArama}
+        autoCapitalize="none"
+        autoCorrect={false}
+        clearButtonMode="while-editing"
+      />
       <FlatList
-        data={oyunlar}
+        data={gosterilenler}
         keyExtractor={(oyun) => String(oyun.id)}
         renderItem={({ item }) => (
           <OyunSatiri oyun={item} onPress={() => navigation.navigate('Detay', { oyun: item })} />
         )}
+        keyboardShouldPersistTaps="handled"
+        ListEmptyComponent={<Text style={[styles.bos, { color: renkler.soluk }]}>Sonuç bulunamadı</Text>}
         ListFooterComponent={<Text style={[styles.atif, { color: renkler.soluk }]}>Veri: FreeToGame.com</Text>}
       />
     </View>
@@ -67,6 +84,16 @@ export default function ListeEkrani({ navigation }) {
 
 const styles = StyleSheet.create({
   kap: { flex: 1 },
+  arama: {
+    margin: 12,
+    marginBottom: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 10,
+    borderWidth: 1,
+    fontSize: 16,
+  },
+  bos: { textAlign: 'center', fontSize: 16, paddingTop: 40 },
   orta: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },
   hata: { fontSize: 16, textAlign: 'center' },
   dugme: { paddingHorizontal: 20, paddingVertical: 12, borderRadius: 10 },
