@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import OyunSatiri from '../bilesenler/OyunSatiri';
 import { API_ADRESI } from '../api';
 import { useTema } from '../tema';
@@ -49,7 +50,9 @@ export default function ListeEkrani({ navigation }) {
   if (hata) {
     return (
       <View style={[styles.orta, { backgroundColor: renkler.arkaPlan }]}>
-        <Text style={[styles.hata, { color: renkler.metin }]}>{hata}</Text>
+        <Ionicons name="cloud-offline-outline" size={48} color={renkler.soluk} />
+        <Text style={[styles.hataBaslik, { color: renkler.metin }]}>Bağlantı yok</Text>
+        <Text style={[styles.hata, { color: renkler.soluk }]}>{hata}</Text>
         <Pressable style={[styles.dugme, { backgroundColor: renkler.vurgu }]} onPress={veriyiGetir}>
           <Text style={[styles.dugmeYazi, { color: renkler.vurguMetin }]}>Tekrar dene</Text>
         </Pressable>
@@ -76,6 +79,9 @@ export default function ListeEkrani({ navigation }) {
           <OyunSatiri oyun={item} onPress={() => navigation.navigate('Detay', { oyun: item })} />
         )}
         keyboardShouldPersistTaps="handled"
+        // Aşağı çekince veri yeniden çekilir (yüklenirken ortadaki gösterge döner)
+        refreshing={false}
+        onRefresh={veriyiGetir}
         ListEmptyComponent={<Text style={[styles.bos, { color: renkler.soluk }]}>Sonuç bulunamadı</Text>}
         ListFooterComponent={<Text style={[styles.atif, { color: renkler.soluk }]}>Veri: FreeToGame.com</Text>}
       />
@@ -96,6 +102,7 @@ const styles = StyleSheet.create({
   },
   bos: { textAlign: 'center', fontSize: 16, paddingTop: 40 },
   orta: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },
+  hataBaslik: { fontSize: 20, fontWeight: '700' },
   hata: { fontSize: 16, textAlign: 'center' },
   dugme: { paddingHorizontal: 20, paddingVertical: 12, borderRadius: 10 },
   dugmeYazi: { fontSize: 16, fontWeight: '700' },
