@@ -1,5 +1,4 @@
-import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { FlatList, Image, StyleSheet, Text, View } from 'react-native';
 import OyunSatiri from '../bilesenler/OyunSatiri';
 import { useKayitlar } from '../kayitlar';
 import { useTema } from '../tema';
@@ -19,7 +18,7 @@ export default function KaydedilenlerEkrani({ navigation }) {
         contentContainerStyle={styles.liste}
         ListEmptyComponent={
           <View style={styles.bos}>
-            <Ionicons name="bookmark-outline" size={48} color={renkler.soluk} />
+            <Image source={require('../../assets/gorseller/bos-kayit.png')} style={styles.bosGorsel} />
             <Text style={[styles.bosBaslik, { color: renkler.metin }]}>Henüz kayıt yok</Text>
             <Text style={[styles.bosYazi, { color: renkler.soluk }]}>
               Bir oyunun detayındaki “Kaydet” düğmesiyle buraya ekleyebilirsin.
@@ -35,6 +34,7 @@ const styles = StyleSheet.create({
   kap: { flex: 1 },
   liste: { flexGrow: 1, paddingVertical: 7 },
   bos: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, padding: 32 },
+  bosGorsel: { width: 180, height: 180 },
   bosBaslik: { fontSize: 18, fontWeight: '700' },
   bosYazi: { fontSize: 15, textAlign: 'center' },
 });

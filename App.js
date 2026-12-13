@@ -1,3 +1,4 @@
+import { Image } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -14,10 +15,17 @@ import { TemaSaglayici, useTema } from './src/tema';
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
-// Alt sekmeler: Liste ve Kaydedilenler; tema anahtarı başlığın sağında
+// Alt sekmeler: Liste ve Kaydedilenler; solda Dolunay amblemi, sağda tema anahtarı
 function Sekmeler() {
   return (
-    <Tab.Navigator screenOptions={{ headerRight: () => <TemaAnahtari /> }}>
+    <Tab.Navigator
+      screenOptions={{
+        headerLeft: () => (
+          <Image source={require('./assets/gorseller/amblem.png')} style={{ width: 28, height: 28, marginLeft: 16 }} />
+        ),
+        headerRight: () => <TemaAnahtari />,
+      }}
+    >
       <Tab.Screen
         name="Liste"
         component={ListeEkrani}
