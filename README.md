@@ -76,11 +76,14 @@ src/ekranlar/KaydedilenlerEkrani.js
 src/bilesenler/OyunSatiri.js    Listede bir oyun
 src/bilesenler/PlatformRozetleri.js
 src/bilesenler/TemaAnahtari.js
-assets/dolunay.svg              Uygulama simgesinin kaynağı (özgün çizim)
+assets/simge/                   Uygulama simgesi, Android simge katmanları, açılış ekranı, favicon
+assets/gorseller/               Başlıktaki amblem, boş Kaydedilenler ve "Bağlantı yok" illüstrasyonları
 ```
 
 ## Kullanılanlar
 
 Expo SDK 58 · React Native 0.88 · React 19.3 · React Navigation 7 · AsyncStorage 2.2 · @expo/vector-icons
+
+Simge ve illüstrasyonlar bu uygulama için ChatGPT ile üretildi; amblem, Android simge katmanları ve açılış görseli simgeden kesilip boyutlandırıldı.
 
 Veri: [FreeToGame.com](https://www.freetogame.com)
