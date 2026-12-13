@@ -32,6 +32,12 @@
         }
       ],
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "de84e51d-be44-4724-8e91-fa6dc785fbfc"
+      }
+    },
+    "owner": "gencay.coskunn"
   }
 }
