@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import OyunSatiri from '../bilesenler/OyunSatiri';
 import { API_ADRESI } from '../api';
-import { renkler } from '../tema';
+import { useTema } from '../tema';
 
 export default function ListeEkrani({ navigation }) {
+  const { renkler } = useTema();
   const [oyunlar, setOyunlar] = useState([]);
   const [yukleniyor, setYukleniyor] = useState(true);
   const [hata, setHata] = useState(null);

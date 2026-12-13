@@ -2,10 +2,11 @@ import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'r
 import PlatformRozetleri from '../bilesenler/PlatformRozetleri';
 import { tarihYaz } from '../api';
 import { useKayitlar } from '../kayitlar';
-import { renkler } from '../tema';
+import { useTema } from '../tema';
 
 // "Etiket   değer" biçiminde tek bilgi satırı
 function BilgiSatiri({ etiket, deger }) {
+  const { renkler } = useTema();
   return (
     <View style={[styles.bilgiSatiri, { borderColor: renkler.cizgi }]}>
       <Text style={[styles.etiket, { color: renkler.soluk }]}>{etiket}</Text>
@@ -15,6 +16,7 @@ function BilgiSatiri({ etiket, deger }) {
 }
 
 export default function DetayEkrani({ route }) {
+  const { renkler } = useTema();
   // Kayıt, navigasyon parametresiyle gelir
   const { oyun } = route.params;
   const { kayitliMi, kaydet, cikar } = useKayitlar();

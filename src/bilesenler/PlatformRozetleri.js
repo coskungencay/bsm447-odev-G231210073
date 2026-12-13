@@ -1,9 +1,10 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { platformlar } from '../api';
-import { renkler } from '../tema';
+import { useTema } from '../tema';
 
 // Konuya özel beklenti: platform rozeti (PC / Tarayıcı)
 export default function PlatformRozetleri({ platform }) {
+  const { renkler } = useTema();
   return (
     <View style={styles.sira}>
       {platformlar(platform).map((ad) => (

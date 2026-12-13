@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { NavigationContainer } from '@react-navigation/native';
+import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
@@ -7,15 +7,17 @@ import { Ionicons } from '@expo/vector-icons';
 import ListeEkrani from './src/ekranlar/ListeEkrani';
 import DetayEkrani from './src/ekranlar/DetayEkrani';
 import KaydedilenlerEkrani from './src/ekranlar/KaydedilenlerEkrani';
+import TemaAnahtari from './src/bilesenler/TemaAnahtari';
 import { KayitSaglayici } from './src/kayitlar';
+import { TemaSaglayici, useTema } from './src/tema';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
-// Alt sekmeler: Liste ve Kaydedilenler
+// Alt sekmeler: Liste ve Kaydedilenler; tema anahtarı başlığın sağında
 function Sekmeler() {
   return (
-    <Tab.Navigator>
+    <Tab.Navigator screenOptions={{ headerRight: () => <TemaAnahtari /> }}>
       <Tab.Screen
         name="Liste"
         component={ListeEkrani}
@@ -37,20 +39,44 @@ function Sekmeler() {
 }
 
 // Detay, Stack ile sekmelerin üstünde açılır
+function Gezinti() {
+  const { karanlik, renkler } = useTema();
+
+  // React Navigation'ın kendi temasını (başlık, sekme çubuğu) bizim renklerle doldur
+  const temelTema = karanlik ? DarkTheme : DefaultTheme;
+  const gezintiTemasi = {
+    ...temelTema,
+    colors: {
+      ...temelTema.colors,
+      primary: renkler.vurgu,
+      background: renkler.arkaPlan,
+      card: renkler.kart,
+      text: renkler.metin,
+      border: renkler.cizgi,
+    },
+  };
+
+  return (
+    <NavigationContainer theme={gezintiTemasi}>
+      <StatusBar style={karanlik ? 'light' : 'dark'} />
+      <Stack.Navigator>
+        <Stack.Screen name="Sekmeler" component={Sekmeler} options={{ headerShown: false }} />
+        <Stack.Screen
+          name="Detay"
+          component={DetayEkrani}
+          options={{ title: 'Oyun detayı', headerBackTitle: 'Geri' }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
+
 export default function App() {
   return (
-    <KayitSaglayici>
-      <NavigationContainer>
-        <StatusBar style="dark" />
-        <Stack.Navigator>
-          <Stack.Screen name="Sekmeler" component={Sekmeler} options={{ headerShown: false }} />
-          <Stack.Screen
-            name="Detay"
-            component={DetayEkrani}
-            options={{ title: 'Oyun detayı', headerBackTitle: 'Geri' }}
-          />
-        </Stack.Navigator>
-      </NavigationContainer>
-    </KayitSaglayici>
+    <TemaSaglayici>
+      <KayitSaglayici>
+        <Gezinti />
+      </KayitSaglayici>
+    </TemaSaglayici>
   );
 }

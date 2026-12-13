@@ -2,9 +2,10 @@ import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import OyunSatiri from '../bilesenler/OyunSatiri';
 import { useKayitlar } from '../kayitlar';
-import { renkler } from '../tema';
+import { useTema } from '../tema';
 
 export default function KaydedilenlerEkrani({ navigation }) {
+  const { renkler } = useTema();
   const { kayitlar } = useKayitlar();
 
   return (

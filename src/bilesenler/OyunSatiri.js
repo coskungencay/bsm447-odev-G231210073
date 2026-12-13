@@ -1,10 +1,11 @@
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import PlatformRozetleri from './PlatformRozetleri';
 import { yil } from '../api';
-import { renkler } from '../tema';
+import { useTema } from '../tema';
 
 // Listede bir oyun: görsel, ad, tür ve yıl, platform rozeti
 export default function OyunSatiri({ oyun, onPress }) {
+  const { renkler } = useTema();
   return (
     <Pressable
       onPress={onPress}
