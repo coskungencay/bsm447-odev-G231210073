@@ -7,6 +7,7 @@ import { Ionicons } from '@expo/vector-icons';
 import ListeEkrani from './src/ekranlar/ListeEkrani';
 import DetayEkrani from './src/ekranlar/DetayEkrani';
 import KaydedilenlerEkrani from './src/ekranlar/KaydedilenlerEkrani';
+import { KayitSaglayici } from './src/kayitlar';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -38,16 +39,18 @@ function Sekmeler() {
 // Detay, Stack ile sekmelerin üstünde açılır
 export default function App() {
   return (
-    <NavigationContainer>
-      <StatusBar style="dark" />
-      <Stack.Navigator>
-        <Stack.Screen name="Sekmeler" component={Sekmeler} options={{ headerShown: false }} />
-        <Stack.Screen
-          name="Detay"
-          component={DetayEkrani}
-          options={{ title: 'Oyun detayı', headerBackTitle: 'Geri' }}
-        />
-      </Stack.Navigator>
-    </NavigationContainer>
+    <KayitSaglayici>
+      <NavigationContainer>
+        <StatusBar style="dark" />
+        <Stack.Navigator>
+          <Stack.Screen name="Sekmeler" component={Sekmeler} options={{ headerShown: false }} />
+          <Stack.Screen
+            name="Detay"
+            component={DetayEkrani}
+            options={{ title: 'Oyun detayı', headerBackTitle: 'Geri' }}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </KayitSaglayici>
   );
 }

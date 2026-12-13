@@ -1,6 +1,7 @@
 import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import PlatformRozetleri from '../bilesenler/PlatformRozetleri';
 import { tarihYaz } from '../api';
+import { useKayitlar } from '../kayitlar';
 import { renkler } from '../tema';
 
 // "Etiket   değer" biçiminde tek bilgi satırı
@@ -16,6 +17,16 @@ function BilgiSatiri({ etiket, deger }) {
 export default function DetayEkrani({ route }) {
   // Kayıt, navigasyon parametresiyle gelir
   const { oyun } = route.params;
+  const { kayitliMi, kaydet, cikar } = useKayitlar();
+  const kayitli = kayitliMi(oyun.id);
+
+  function kayitDugmesineBasildi() {
+    if (kayitli) {
+      cikar(oyun.id);
+    } else {
+      kaydet(oyun);
+    }
+  }
 
   return (
     <ScrollView style={{ backgroundColor: renkler.arkaPlan }} contentContainerStyle={styles.icerik}>
@@ -32,12 +43,21 @@ export default function DetayEkrani({ route }) {
         <BilgiSatiri etiket="Çıkış tarihi" deger={tarihYaz(oyun.release_date)} />
       </View>
 
+      <Pressable
+        style={[styles.dugme, kayitli ? { borderWidth: 2, borderColor: renkler.tehlike } : { backgroundColor: renkler.vurgu }]}
+        onPress={kayitDugmesineBasildi}
+      >
+        <Text style={[styles.dugmeYazi, { color: kayitli ? renkler.tehlike : renkler.vurguMetin }]}>
+          {kayitli ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+        </Text>
+      </Pressable>
+
       {/* Konuya özel beklenti: oyunun sayfasını tarayıcıda aç */}
       <Pressable
-        style={[styles.dugme, { backgroundColor: renkler.vurgu }]}
+        style={[styles.dugme, { borderWidth: 2, borderColor: renkler.vurgu }]}
         onPress={() => Linking.openURL(oyun.game_url)}
       >
-        <Text style={[styles.dugmeYazi, { color: renkler.vurguMetin }]}>Oyun sayfasını aç</Text>
+        <Text style={[styles.dugmeYazi, { color: renkler.vurgu }]}>Oyun sayfasını aç</Text>
       </Pressable>
 
       <Text style={[styles.atif, { color: renkler.soluk }]}>Veri: FreeToGame.com</Text>
