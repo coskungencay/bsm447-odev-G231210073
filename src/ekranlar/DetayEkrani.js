@@ -1,16 +1,66 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import PlatformRozetleri from '../bilesenler/PlatformRozetleri';
+import { tarihYaz } from '../api';
+import { renkler } from '../tema';
+
+// "Etiket   değer" biçiminde tek bilgi satırı
+function BilgiSatiri({ etiket, deger }) {
+  return (
+    <View style={[styles.bilgiSatiri, { borderColor: renkler.cizgi }]}>
+      <Text style={[styles.etiket, { color: renkler.soluk }]}>{etiket}</Text>
+      <Text style={[styles.deger, { color: renkler.metin }]}>{deger}</Text>
+    </View>
+  );
+}
 
 export default function DetayEkrani({ route }) {
   // Kayıt, navigasyon parametresiyle gelir
   const { oyun } = route.params;
 
   return (
-    <View style={styles.kap}>
-      <Text>{oyun.title}</Text>
-    </View>
+    <ScrollView style={{ backgroundColor: renkler.arkaPlan }} contentContainerStyle={styles.icerik}>
+      <Image source={{ uri: oyun.thumbnail }} style={styles.gorsel} />
+
+      <Text style={[styles.baslik, { color: renkler.metin }]}>{oyun.title}</Text>
+      <PlatformRozetleri platform={oyun.platform} />
+      <Text style={[styles.aciklama, { color: renkler.metin }]}>{oyun.short_description}</Text>
+
+      <View style={[styles.kart, { backgroundColor: renkler.kart }]}>
+        <BilgiSatiri etiket="Tür" deger={oyun.genre.trim()} />
+        <BilgiSatiri etiket="Platform" deger={oyun.platform} />
+        <BilgiSatiri etiket="Yayıncı" deger={oyun.publisher} />
+        <BilgiSatiri etiket="Çıkış tarihi" deger={tarihYaz(oyun.release_date)} />
+      </View>
+
+      {/* Konuya özel beklenti: oyunun sayfasını tarayıcıda aç */}
+      <Pressable
+        style={[styles.dugme, { backgroundColor: renkler.vurgu }]}
+        onPress={() => Linking.openURL(oyun.game_url)}
+      >
+        <Text style={[styles.dugmeYazi, { color: renkler.vurguMetin }]}>Oyun sayfasını aç</Text>
+      </Pressable>
+
+      <Text style={[styles.atif, { color: renkler.soluk }]}>Veri: FreeToGame.com</Text>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  kap: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  icerik: { padding: 16, gap: 12 },
+  gorsel: { width: '100%', aspectRatio: 365 / 206, borderRadius: 12 },
+  baslik: { fontSize: 24, fontWeight: '800' },
+  aciklama: { fontSize: 16, lineHeight: 23 },
+  kart: { borderRadius: 12, paddingHorizontal: 14 },
+  bilgiSatiri: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 16,
+    paddingVertical: 11,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  etiket: { fontSize: 14 },
+  deger: { flex: 1, fontSize: 14, fontWeight: '600', textAlign: 'right' },
+  dugme: { paddingVertical: 14, borderRadius: 12, alignItems: 'center' },
+  dugmeYazi: { fontSize: 16, fontWeight: '700' },
+  atif: { textAlign: 'center', fontSize: 12 },
 });
