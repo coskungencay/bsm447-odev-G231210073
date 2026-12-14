@@ -1,4 +1,5 @@
-import { StyleSheet, Switch, Text, View } from 'react-native';
+import { StyleSheet, Switch, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useTema } from '../tema';
 
 // Başlığın sağındaki anahtar: açık = karanlık tema
@@ -7,7 +8,7 @@ export default function TemaAnahtari() {
 
   return (
     <View style={styles.sira}>
-      <Text style={styles.simge}>{karanlik ? '🌙' : '☀️'}</Text>
+      <Ionicons name={karanlik ? 'moon' : 'sunny'} size={20} color={renkler.vurgu} />
       <Switch
         value={karanlik}
         onValueChange={temayiDegistir}
@@ -21,5 +22,4 @@ export default function TemaAnahtari() {
 
 const styles = StyleSheet.create({
   sira: { flexDirection: 'row', alignItems: 'center', gap: 6, marginRight: 12 },
-  simge: { fontSize: 18 },
 });
