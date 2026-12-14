@@ -47,7 +47,7 @@ export default function DetayEkrani({ route }) {
       </View>
 
       <Pressable
-        style={[styles.dugme, kayitli ? { borderWidth: 2, borderColor: renkler.tehlike } : { backgroundColor: renkler.vurgu }]}
+        style={[styles.dugme, kayitli ? { borderColor: renkler.tehlike } : { borderColor: renkler.vurgu, backgroundColor: renkler.vurgu }]}
         onPress={kayitDugmesineBasildi}
       >
         <Ionicons
@@ -62,7 +62,7 @@ export default function DetayEkrani({ route }) {
 
       {/* Konuya özel beklenti: oyunun sayfasını tarayıcıda aç */}
       <Pressable
-        style={[styles.dugme, { borderWidth: 2, borderColor: renkler.vurgu }]}
+        style={[styles.dugme, { borderColor: renkler.vurgu }]}
         onPress={() => Linking.openURL(oyun.game_url)}
       >
         <Ionicons name="open-outline" size={20} color={renkler.vurgu} />
@@ -96,6 +96,7 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingVertical: 14,
     borderRadius: 12,
+    borderWidth: 2, // dolu düğmede de var: Kaydet ↔ Çıkar geçişinde boy değişmez
   },
   dugmeYazi: { fontSize: 16, fontWeight: '700' },
   atif: { textAlign: 'center', fontSize: 12 },
