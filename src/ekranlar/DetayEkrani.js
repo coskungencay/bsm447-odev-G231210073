@@ -5,11 +5,11 @@ import { tarihYaz } from '../api';
 import { useKayitlar } from '../kayitlar';
 import { useTema } from '../tema';
 
-// "Etiket   değer" biçiminde tek bilgi satırı
-function BilgiSatiri({ etiket, deger }) {
+// "Etiket   değer" biçiminde tek bilgi satırı; kartın son satırında alt çizgi yok
+function BilgiSatiri({ etiket, deger, son }) {
   const { renkler } = useTema();
   return (
-    <View style={[styles.bilgiSatiri, { borderColor: renkler.cizgi }]}>
+    <View style={[styles.bilgiSatiri, { borderColor: renkler.cizgi }, son && { borderBottomWidth: 0 }]}>
       <Text style={[styles.etiket, { color: renkler.soluk }]}>{etiket}</Text>
       <Text style={[styles.deger, { color: renkler.metin }]}>{deger}</Text>
     </View>
@@ -43,7 +43,7 @@ export default function DetayEkrani({ route }) {
         <BilgiSatiri etiket="Tür" deger={oyun.genre.trim()} />
         <BilgiSatiri etiket="Platform" deger={oyun.platform} />
         <BilgiSatiri etiket="Yayıncı" deger={oyun.publisher} />
-        <BilgiSatiri etiket="Çıkış tarihi" deger={tarihYaz(oyun.release_date)} />
+        <BilgiSatiri etiket="Çıkış tarihi" deger={tarihYaz(oyun.release_date)} son />
       </View>
 
       <Pressable
