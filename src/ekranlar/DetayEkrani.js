@@ -1,4 +1,5 @@
 import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import PlatformRozetleri from '../bilesenler/PlatformRozetleri';
 import { tarihYaz } from '../api';
 import { useKayitlar } from '../kayitlar';
@@ -49,6 +50,11 @@ export default function DetayEkrani({ route }) {
         style={[styles.dugme, kayitli ? { borderWidth: 2, borderColor: renkler.tehlike } : { backgroundColor: renkler.vurgu }]}
         onPress={kayitDugmesineBasildi}
       >
+        <Ionicons
+          name={kayitli ? 'bookmark' : 'bookmark-outline'}
+          size={20}
+          color={kayitli ? renkler.tehlike : renkler.vurguMetin}
+        />
         <Text style={[styles.dugmeYazi, { color: kayitli ? renkler.tehlike : renkler.vurguMetin }]}>
           {kayitli ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
         </Text>
@@ -59,6 +65,7 @@ export default function DetayEkrani({ route }) {
         style={[styles.dugme, { borderWidth: 2, borderColor: renkler.vurgu }]}
         onPress={() => Linking.openURL(oyun.game_url)}
       >
+        <Ionicons name="open-outline" size={20} color={renkler.vurgu} />
         <Text style={[styles.dugmeYazi, { color: renkler.vurgu }]}>Oyun sayfasını aç</Text>
       </Pressable>
 
@@ -82,7 +89,14 @@ const styles = StyleSheet.create({
   },
   etiket: { fontSize: 14 },
   deger: { flex: 1, fontSize: 14, fontWeight: '600', textAlign: 'right' },
-  dugme: { paddingVertical: 14, borderRadius: 12, alignItems: 'center' },
+  dugme: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 14,
+    borderRadius: 12,
+  },
   dugmeYazi: { fontSize: 16, fontWeight: '700' },
   atif: { textAlign: 'center', fontSize: 12 },
 });
