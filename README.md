@@ -12,7 +12,9 @@
 
 ## Ekran görüntüleri
 
-Eklenecek.
+| Liste (aydınlık) | Detay (karanlık) | Kaydedilenler (karanlık) |
+|---|---|---|
+| <img src="docs/ekranlar/1-liste.png" width="240" alt="Liste ekranı"> | <img src="docs/ekranlar/2-detay.png" width="240" alt="Detay ekranı"> | <img src="docs/ekranlar/3-kaydedilenler.png" width="240" alt="Kaydedilenler ekranı"> |
 
 ## APK ve ekran kaydı
 
@@ -78,6 +80,7 @@ src/bilesenler/PlatformRozetleri.js
 src/bilesenler/TemaAnahtari.js
 assets/simge/                   Uygulama simgesi, Android simge katmanları, açılış ekranı, favicon
 assets/gorseller/               Başlıktaki amblem, boş Kaydedilenler ve "Bağlantı yok" illüstrasyonları
+docs/ekranlar/                  README'deki ekran görüntüleri
 ```
 
 ## Kullanılanlar
