@@ -12,13 +12,16 @@
 
 ## Ekran görüntüleri
 
-| Liste (aydınlık) | Detay (karanlık) | Kaydedilenler (karanlık) |
+| Liste (karanlık) | Detay (aydınlık) | Kaydedilenler (karanlık) |
 |---|---|---|
 | <img src="docs/ekranlar/1-liste.png" width="240" alt="Liste ekranı"> | <img src="docs/ekranlar/2-detay.png" width="240" alt="Detay ekranı"> | <img src="docs/ekranlar/3-kaydedilenler.png" width="240" alt="Kaydedilenler ekranı"> |
 
+Görüntüler iPhone'da Expo Go ile çekilen ekran kaydından alındı.
+
 ## APK ve ekran kaydı
 
-Eklenecek.
+- **APK (Android):** [Dolunay.apk](https://github.com/coskungencay/bsm447-odev-G231210073/releases/download/v1.0.0/Dolunay.apk) · [GitHub Release v1.0.0](https://github.com/coskungencay/bsm447-odev-G231210073/releases/tag/v1.0.0). `eas build -p android --profile preview` ile üretildi.
+- **Ekran kaydı (53 sn):** [docs/ekran-kaydi.mp4](docs/ekran-kaydi.mp4). iPhone'da Expo Go ile: Liste, arama ve "Sonuç bulunamadı", Detay ve Kaydet, Kaydedilenler, karanlık / aydınlık tema, "Oyun sayfasını aç".
 
 ## Ne yapıyor
 
@@ -81,6 +84,7 @@ src/bilesenler/TemaAnahtari.js
 assets/simge/                   Uygulama simgesi, Android simge katmanları, açılış ekranı, favicon
 assets/gorseller/               Başlıktaki amblem, boş Kaydedilenler ve "Bağlantı yok" illüstrasyonları
 docs/ekranlar/                  README'deki ekran görüntüleri
+docs/ekran-kaydi.mp4            Üç ekranı gösteren ekran kaydı
 ```
 
 ## Kullanılanlar
